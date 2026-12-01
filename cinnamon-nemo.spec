@@ -5,34 +5,38 @@
 %bcond_without	selinux		# SELinux support
 %bcond_without	tracker		# Tracker support
 
-%define		translations_version	6.6.2
+%define		translations_version	6.8.2
 Summary:	Nemo - file manager for Cinnamon desktop
 Summary(pl.UTF-8):	Nemo - zarządca plików dla środowiska Cinnamon
 Name:		cinnamon-nemo
-Version:	6.6.4
+Version:	6.8.5
 Release:	1
 License:	LGPL v2+ (extensions API), GPL v2+ (Nemo itself)
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/nemo/tags
 Source0:	https://github.com/linuxmint/nemo/archive/%{version}/nemo-%{version}.tar.gz
-# Source0-md5:	1aabba38d6216bedf5f369a6bcedf26d
+# Source0-md5:	e05d1817f6cc2ccda79e295edece0024
 #Source1Download: https://github.com/linuxmint/cinnamon-translations/tags
 Source1:	https://github.com/linuxmint/cinnamon-translations/archive/%{translations_version}/cinnamon-translations-%{translations_version}.tar.gz
-# Source1-md5:	56b012e29677ac11d2f208caed30c8d6
+# Source1-md5:	c9e8d97a5e2a6c37e085873d79a87fbe
 URL:		https://github.com/linuxmint/Cinnamon
 BuildRequires:	cinnamon-desktop-devel >= 4.8.0
 BuildRequires:	exempi-devel >= 2.2.0
 BuildRequires:	gettext-tools
-BuildRequires:	glib2-devel >= 1:2.45.7
+BuildRequires:	glib2-devel >= 1:2.52.0
+BuildRequires:	gstreamer-devel >= 1.22
+# gstreamer-pbutils-1.0 gstreamer-app-1.0 gstreamer-video-1.0
+BuildRequires:	gstreamer-plugins-base-devel >= 1.22
 BuildRequires:	gobject-introspection-devel >= 1.0
 BuildRequires:	gtk+3-devel >= 3.10.0
+BuildRequires:	gtk-layer-shell-devel >= 0.8
 %{?with_apidocs:BuildRequires:	gtk-doc >= 1.4}
 BuildRequires:	json-glib-devel >= 1.6
 BuildRequires:	libexif-devel >= 1:0.6.20
 BuildRequires:	libnotify-devel >= 0.7.0
 %{?with_selinux:BuildRequires:	libselinux-devel >= 2.0}
 BuildRequires:	libxml2-devel >= 1:2.7.8
-BuildRequires:	meson >= 0.56.0
+BuildRequires:	meson >= 0.64.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pango-devel >= 1:1.44.0
 BuildRequires:	perl-base
@@ -43,23 +47,26 @@ BuildRequires:	sed >= 4.0
 %{?with_tracker:BuildRequires:	tracker3-devel >= 3.0}
 BuildRequires:	xapps-devel >= 2.0.0
 BuildRequires:	xorg-lib-libX11-devel
-Requires(post,postun):	glib2 >= 1:2.45.7
+Requires(post,postun):	glib2 >= 1:2.52.0
 Requires(post,postun):	gtk-update-icon-cache
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	exempi >= 2.2.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	exempi%{?_isa} >= 2.2.0
 Requires:	gsettings-desktop-schemas
+Requires:	gstreamer%{?_isa} >= 1.22
+Requires:	gstreamer-plugins-base%{?_isa} >= 1.22
+Requires:	gtk-layer-shell%{?_isa} >= 0.8
 Requires:	gvfs
 Requires:	hicolor-icon-theme
-Requires:	json-glib >= 1.6
-Requires:	libexif >= 1:0.6.20
-Requires:	libnotify >= 0.7.0
-%{?with_selinux:Requires:	libselinux >= 2.0}
-Requires:	libxml2 >= 1:2.7.8
-Requires:	cinnamon-desktop >= 4.8.0
-Requires:	pango >= 1:1.44.0
+Requires:	json-glib%{?_isa} >= 1.6
+Requires:	libexif%{?_isa} >= 1:0.6.20
+Requires:	libnotify%{?_isa} >= 0.7.0
+%{?with_selinux:Requires:	libselinux%{?_isa} >= 2.0}
+Requires:	libxml2%{?_isa} >= 1:2.7.8
+Requires:	cinnamon-desktop%{?_isa} >= 4.8.0
+Requires:	pango%{?_isa} >= 1:1.44.0
 Requires:	shared-mime-info
 %{?with_tracker:Requires:	tracker3 >= 3.0}
-Requires:	xapps >= 2.0.0
+Requires:	xapps%{?_isa} >= 2.0.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -73,8 +80,8 @@ Summary:	Library for Nemo extensions
 Summary(pl.UTF-8):	Biblioteka dla rozszerzeń Nemo
 License:	LGPL v2+
 Group:		Development/Libraries
-Requires:	glib2 >= 1:2.45.7
-Requires:	gtk+3 >= 3.10.0
+Requires:	glib2%{?_isa} >= 1:2.52.0
+Requires:	gtk+3%{?_isa} >= 3.10.0
 
 %description libs
 This package provides the library used by Nemo view extensions.
@@ -88,9 +95,9 @@ Summary:	Support for developing Nemo extensions
 Summary(pl.UTF-8):	Pliki do tworzenia rozszerzeń Nemo
 License:	LGPL v2+
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.45.7
-Requires:	gtk+3-devel >= 3.10.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.52.0
+Requires:	gtk+3-devel%{?_isa} >= 3.10.0
 
 %description devel
 This package provides the header files needed for developing Nemo
@@ -121,6 +128,7 @@ Dokumentacja API biblioteki libnemo-extension.
 %build
 %meson \
 	%{?with_apidocs:-Dgtk_doc=true} \
+	-Dgtk_layer_shell=true \
 	%{?with_selinux:-Dselinux=true} \
 	%{?with_tracker:-Dtracker=true}
 
@@ -139,7 +147,7 @@ install -d $RPM_BUILD_ROOT%{_datadir}/nemo/extensions
 
 cd cinnamon-translations-%{translations_version}
 for f in usr/share/locale/*/LC_MESSAGES/nemo.mo ; do
-	install -D "$f" "$RPM_BUILD_ROOT/$f"
+	install -Dp "$f" "$RPM_BUILD_ROOT/$f"
 done
 cd ..
 
